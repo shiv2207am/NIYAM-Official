@@ -1,4 +1,4 @@
-﻿name: Deploy NIYAM Official Website
+﻿name: Deploy NIYAM Production
 
 on:
   push:
@@ -23,11 +23,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
@@ -35,17 +33,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build website
+      - name: Build production website
         run: npm run build
 
+      - name: Verify production files
+        run: |
+          ls -lah dist
+          cat dist/index.html
+          test -f dist/index.html
+          test -f dist/niyam-brand-icon.png
+          if grep -Eq '/src/main.js|%BASE_URL%' dist/index.html; then
+            echo "ERROR: Uncompiled HTML detected"
+            exit 1
+          fi
+
       - name: Configure Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
 
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v5
+      - name: Upload production build
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: dist
 
-      - name: Deploy website
+      - name: Deploy production website
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
