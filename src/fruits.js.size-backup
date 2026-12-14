@@ -1,0 +1,171 @@
+﻿import * as THREE from 'three';
+
+export async function initFruits(scene) {
+
+  const base = import.meta.env.BASE_URL;
+  const loader = new THREE.TextureLoader();
+
+  const [orange, berry] = await Promise.all([
+    loader.loadAsync(base + 'assets/textures/orange.jpg'),
+    loader.loadAsync(base + 'assets/textures/berry.jpg')
+  ]);
+
+  orange.colorSpace = THREE.SRGBColorSpace;
+  berry.colorSpace = THREE.SRGBColorSpace;
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  const items = [];
+
+  const pulp = new THREE.MeshStandardMaterial({
+    map: orange,
+    roughness: 0.48,
+    metalness: 0
+  });
+
+  const peel = new THREE.MeshStandardMaterial({
+    color: 0xff850c,
+    roughness: 0.65,
+    bumpMap: orange,
+    bumpScale: 0.018
+  });
+
+  const blueberry = new THREE.MeshStandardMaterial({
+    map: berry,
+    roughness: 0.58,
+    metalness: 0
+  });
+
+  const leafMaterial = new THREE.MeshStandardMaterial({
+    color: 0x42752c,
+    roughness: 0.58,
+    side: THREE.DoubleSide
+  });
+
+  function place(mesh, x, y, z, optional = false) {
+
+    mesh.position.set(x, y, z);
+    root.add(mesh);
+
+    items.push({
+      mesh,
+      x, y, z,
+      optional,
+      rx: mesh.rotation.x,
+      ry: mesh.rotation.y,
+      rz: mesh.rotation.z
+    });
+  }
+
+  // Premium orange slices
+
+  for (const [x,y,z,r] of [
+    [-1.95,3.85,0.1,0.53],
+    [2.05,1.65,0.25,0.43]
+  ]) {
+
+    const slice = new THREE.Mesh(
+      new THREE.CylinderGeometry(r,r,0.16,64),
+      [peel,pulp,pulp]
+    );
+
+    slice.rotation.set(1.12,0.25,x*0.16);
+    place(slice,x,y,z);
+  }
+
+  // Realistic blueberries
+
+  for (const [x,y,z,r,optional] of [
+    [1.78,4.35,0.1,0.23,false],
+    [2.25,3.65,-0.25,0.16,true],
+    [-2.05,1.85,0.35,0.20,false],
+    [-1.65,1.45,0.45,0.13,true],
+    [1.95,2.75,-0.45,0.14,true]
+  ]) {
+
+    const fruit = new THREE.Mesh(
+      new THREE.SphereGeometry(r,40,32),
+      blueberry
+    );
+
+    const crown = new THREE.Mesh(
+      new THREE.TorusGeometry(r*0.22,r*0.075,8,10),
+      new THREE.MeshStandardMaterial({
+        color: 0x171b35,
+        roughness: 0.85
+      })
+    );
+
+    crown.position.z = r*0.97;
+    fruit.add(crown);
+
+    fruit.rotation.set(-0.4,0.35,0.1);
+    place(fruit,x,y,z,optional);
+  }
+
+  // Organic curved leaves
+
+  for (const [x,y,z] of [
+    [-2.15,2.85,-0.35],
+    [2.15,4.65,-0.45],
+    [1.65,1.15,-0.25]
+  ]) {
+
+    const geometry = new THREE.PlaneGeometry(1,1,24,16);
+    const p = geometry.attributes.position;
+
+    for(let i=0;i<p.count;i++){
+
+      const u = p.getX(i);
+      const v = p.getY(i);
+
+      p.setXYZ(
+        i,
+        u*0.85,
+        v*0.45*Math.cos(u*Math.PI),
+        0.45*u*u-0.15*Math.abs(v)
+      );
+    }
+
+    geometry.computeVertexNormals();
+
+    const leaf = new THREE.Mesh(geometry,leafMaterial);
+
+    leaf.rotation.set(0.3,0.4,x*0.35);
+    place(leaf,x,y,z,true);
+  }
+
+  const started = performance.now();
+
+  return function updateFruits(){
+
+    const t = (performance.now()-started)/1000;
+    const mobile = window.innerWidth <= 600;
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    root.scale.setScalar(mobile ? 0.87 : 1);
+    root.position.y = mobile ? 0.25 : 0;
+
+    items.forEach((item,i) => {
+
+      const {mesh,x,y,z,rx,ry,rz,optional} = item;
+
+      mesh.visible = !(mobile && optional);
+
+      mesh.position.set(
+        x + (reduced ? 0 : 0.06*Math.sin(t*0.5+i)),
+        y + (reduced ? 0 : 0.13*Math.sin(t*0.7+i)),
+        z
+      );
+
+      mesh.rotation.set(
+        rx,
+        ry + (reduced ? 0 : 0.24*Math.sin(t*0.45+i)),
+        rz + (reduced ? 0 : 0.08*Math.sin(t*0.6+i))
+      );
+    });
+  };
+}

@@ -1,0 +1,155 @@
+﻿import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { gsap } from 'gsap';
+
+export async function initPhone(scene, platformTop = 0.82) {
+
+  const base = import.meta.env.BASE_URL;
+
+  const gltf = await new GLTFLoader().loadAsync(
+    base + 'assets/models/phone.glb'
+  );
+
+  const model = gltf.scene;
+  const group = new THREE.Group();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 720;
+  canvas.height = 1560;
+
+  const ctx = canvas.getContext('2d');
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  const loadImage = path => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Missing image: ' + path));
+    img.src = base + path;
+  });
+
+  const [splash, home] = await Promise.all([
+    loadImage('assets/screens/splash.png'),
+    loadImage('assets/screens/home.png')
+  ]);
+
+  const state = { light: 0, mix: 0 };
+
+  function drawImage(img) {
+    const scale = Math.min(
+      720 / img.width,
+      1560 / img.height
+    );
+
+    const w = img.width * scale;
+    const h = img.height * scale;
+
+    ctx.drawImage(img, (720-w)/2, (1560-h)/2, w, h);
+  }
+
+  function paint() {
+
+    ctx.clearRect(0, 0, 720, 1560);
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 720, 1560, 85);
+    ctx.clip();
+
+    ctx.fillStyle = '#08090c';
+    ctx.fillRect(0, 0, 720, 1560);
+
+    ctx.globalAlpha = state.light * (1-state.mix);
+    drawImage(splash);
+
+    ctx.globalAlpha = state.light * state.mix;
+    drawImage(home);
+
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    texture.needsUpdate = true;
+  }
+
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.86, 4.04),
+    new THREE.MeshBasicMaterial({
+      map: texture,
+      transparent: true,
+      toneMapped: false
+    })
+  );
+
+  screen.position.z = 0.129;
+  model.add(screen);
+
+  model.updateMatrixWorld(true);
+
+  const bounds = new THREE.Box3().setFromObject(model);
+  const center = bounds.getCenter(new THREE.Vector3());
+  const size = bounds.getSize(new THREE.Vector3());
+
+  model.position.set(
+    -center.x,
+    -bounds.min.y,
+    -center.z
+  );
+
+  model.traverse(object => {
+    if (object.isMesh && object !== screen) {
+      object.castShadow = true;
+      object.receiveShadow = true;
+    }
+  });
+
+  group.add(model);
+  group.scale.setScalar(4.1 / size.y);
+
+  group.position.set(0, platformTop + 5.5, 0);
+  group.rotation.y = -Math.PI * 2 - 0.22;
+
+  scene.add(group);
+
+  paint();
+
+  const timeline = gsap.timeline();
+
+  timeline
+    .to(group.position, {
+      y: platformTop + 1.1,
+      duration: 0.5,
+      ease: 'power2.out'
+    }, 0)
+
+    .to(group.rotation, {
+      y: -0.22,
+      duration: 1.5,
+      ease: 'power2.inOut'
+    }, 0.5)
+
+    .to(group.position, {
+      y: platformTop,
+      duration: 0.45,
+      ease: 'power3.out'
+    }, 2)
+
+    .to(state, {
+      light: 1,
+      duration: 0.5,
+      onUpdate: paint
+    }, 2.5)
+
+    .to(state, {
+      mix: 1,
+      duration: 0.5,
+      ease: 'power2.inOut',
+      onUpdate: paint
+    }, 4);
+
+  timeline.call(() => {
+  window.dispatchEvent(new Event('niyam:dashboard-ready'));
+}, [], 4.5);
+
+return { group, screen, timeline };
+}
+

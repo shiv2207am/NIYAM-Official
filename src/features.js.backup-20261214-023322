@@ -1,0 +1,109 @@
+﻿import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  createIcons, Flame, ChartPie, Utensils,
+  Activity, ListChecks, Droplets, HeartPulse
+} from 'lucide';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function initFeatures() {
+
+  if (document.querySelector('#features')) return;
+
+  const features = [
+    ['01','flame','Smart Calorie Tracking',
+     'Understand your daily calorie intake and stay consistent with your nutrition goals.','orange'],
+
+    ['02','chart-pie','Nutrition Analytics',
+     'Understand your protein, carbohydrates and fat intake.','blue'],
+
+    ['03','utensils','Meal Planning',
+     'Build a more balanced daily eating routine.','blue'],
+
+    ['04','activity','Fitness Tracking',
+     'Stay active and keep track of your fitness progress.','orange'],
+
+    ['05','list-checks','Daily Habits',
+     'Build discipline through small, consistent daily actions.','blue'],
+
+    ['06','droplets','Water Intake',
+     'Stay mindful of your everyday hydration.','blue'],
+
+    ['07','heart-pulse','Everyday Wellness',
+     'Bring your nutrition, activity and healthy habits together.','orange']
+  ];
+
+  const section = document.createElement('section');
+
+  section.id = 'features';
+  section.className = 'niyam-features';
+
+  section.innerHTML = `
+    <div class="features-intro">
+
+      <div class="features-eyebrow">
+        <span></span> THE NIYAM EXPERIENCE
+      </div>
+
+      <h2>Small habits.<br>
+        <em>Stronger you.</em>
+      </h2>
+
+      <p>
+        Everything you need to build a healthier,
+        more disciplined lifestyle.
+      </p>
+
+    </div>
+
+    <div class="features-grid">
+
+      ${features.map(([num,icon,title,desc,color],i) => `
+        <article class="feature-card feature-${i+1} accent-${color}">
+
+          <div class="feature-top">
+            <div class="feature-icon">
+              <i data-lucide="${icon}"></i>
+            </div>
+            <span class="feature-number">${num}</span>
+          </div>
+
+          <div class="feature-body">
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </div>
+
+        </article>
+      `).join('')}
+
+    </div>
+  `;
+
+  document.querySelector('main').appendChild(section);
+
+  createIcons({
+    icons: {
+      Flame, ChartPie, Utensils, Activity,
+      ListChecks, Droplets, HeartPulse
+    }
+  });
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    gsap.from(section.querySelectorAll('.feature-card'), {
+      opacity: 0,
+      y: 35,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: section.querySelector('.features-grid'),
+        start: 'top 90%',
+        once: true
+      }
+    });
+
+  }
+
+}

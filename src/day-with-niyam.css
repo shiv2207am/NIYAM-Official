@@ -1,0 +1,455 @@
+﻿/* NIYAM V17 PREMIUM LIGHT LIFESTYLE */
+
+.niyam-day {
+  width: min(1240px, 94%);
+  margin: 24px auto;
+  padding: clamp(24px, 4vw, 52px);
+  background: #F8F7F2;
+  color: #101C34;
+  border-radius: 36px;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.day-intro {
+  text-align: center;
+  margin: 0 auto 36px;
+}
+
+.day-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #4169E1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.day-eyebrow span {
+  width: 8px;
+  height: 8px;
+  background: #FF7A00;
+  border-radius: 50%;
+}
+
+.day-intro h2 {
+  font-size: clamp(36px, 5.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  color: #1428A0;
+  margin: 18px 0;
+}
+
+.day-intro h2 em {
+  color: #FF7A00;
+  font-style: normal;
+}
+
+.day-intro p {
+  color: #536078;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.day-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 14px;
+}
+
+.day-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 300px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--day-bg);
+  color: var(--day-ink);
+  box-shadow: 0 8px 24px rgba(16,28,52,.06);
+}
+
+.day-morning {
+  --day-bg: linear-gradient(145deg,#FFF4E3,#FFD7A1);
+  --day-ink: #98500D;
+}
+
+.day-nutrition {
+  --day-bg: linear-gradient(145deg,#F4F9E8,#D4E5B9);
+  --day-ink: #486A2B;
+}
+
+.day-balance {
+  --day-bg: linear-gradient(145deg,#EDF9FF,#B9E8FF);
+  --day-ink: #24688F;
+}
+
+.day-fitness {
+  --day-bg: linear-gradient(145deg,#EEF1FF,#BCCAFF);
+  --day-ink: #3449A6;
+}
+
+.day-night {
+  --day-bg: linear-gradient(145deg,#F6EFFF,#DED0F4);
+  --day-ink: #7956AB;
+}
+
+.day-time {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.day-art {
+  position: relative;
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+}
+
+.day-art span {
+  position: relative;
+  font-size: 64px;
+  line-height: 1;
+  z-index: 1;
+}
+
+.day-orbit {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  border: 1px solid currentColor;
+  opacity: .22;
+  border-radius: 50%;
+}
+
+.day-morning .day-art span,
+.day-night .day-art span {
+  font-size: 88px;
+}
+
+.day-content {
+  margin-top: auto;
+}
+
+.day-number {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: .8;
+}
+
+.day-content h3 {
+  font-size: clamp(19px,1.7vw,25px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: #101C34;
+  margin: 10px 0;
+}
+
+.day-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #40506A;
+  margin: 0;
+}
+
+@media (max-width: 1050px) {
+  .day-timeline {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 600px) {
+
+  .niyam-day {
+    padding: 24px 14px;
+    border-radius: 26px;
+    margin: 18px auto;
+  }
+
+  .day-intro {
+    margin-bottom: 24px;
+  }
+
+  .day-timeline {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .day-card {
+    min-height: 180px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 90px minmax(0,1fr);
+    gap: 10px;
+  }
+
+  .day-time {
+    grid-column: 1 / -1;
+  }
+
+  .day-art {
+    min-height: 100px;
+  }
+
+  .day-art span {
+    font-size: 48px;
+  }
+
+  .day-orbit {
+    width: 76px;
+    height: 76px;
+  }
+
+  .day-morning .day-art span,
+  .day-night .day-art span {
+    font-size: 64px;
+  }
+
+  .day-content {
+    align-self: center;
+    margin: 0;
+  }
+
+  .day-content h3 {
+    font-size: 23px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .niyam-day * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* NIYAM V17.1 PREMIUM HEXAGON */
+
+#day-with-niyam .day-timeline {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#day-with-niyam .day-card {
+  grid-column: span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 0.86;
+  min-height: 0;
+  padding: 18% 12%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  isolation: isolate;
+  filter: drop-shadow(0 9px 9px rgba(25,40,65,.12));
+  transition: filter .35s ease;
+}
+
+#day-with-niyam .day-card:nth-child(4) {
+  grid-column: 2 / 4;
+}
+
+#day-with-niyam .day-card:nth-child(5) {
+  grid-column: 4 / 6;
+}
+
+#day-with-niyam .day-card::before,
+#day-with-niyam .day-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  clip-path: polygon(
+    46% 1%,54% 1%,96% 25%,
+    99% 30%,99% 70%,96% 75%,
+    54% 99%,46% 99%,4% 75%,
+    1% 70%,1% 30%,4% 25%
+  );
+}
+
+#day-with-niyam .day-card::before {
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    135deg,#FFFFFF,#FFFFFF70,#8195AF60
+  );
+}
+
+#day-with-niyam .day-card::after {
+  inset: 3px;
+  z-index: -1;
+  background: var(--day-bg);
+}
+
+#day-with-niyam .day-time {
+  font-size: 11px;
+  letter-spacing: .12em;
+  margin-bottom: 8px;
+}
+
+#day-with-niyam .day-art {
+  width: 100%;
+  min-height: 90px;
+  height: 100px;
+}
+
+#day-with-niyam .day-orbit {
+  width: 84px;
+  height: 84px;
+  background: rgba(255,255,255,.35);
+  border: 1px solid rgba(255,255,255,.85);
+  box-shadow:
+    inset 0 2px 6px rgba(255,255,255,.8),
+    0 5px 12px rgba(20,40,80,.07);
+}
+
+#day-with-niyam .day-content {
+  margin: 0;
+  width: 100%;
+}
+
+#day-with-niyam .day-number {
+  display: none;
+}
+
+#day-with-niyam .day-content h3 {
+  font-size: clamp(16px,1.65vw,24px);
+  margin: 10px 0 6px;
+}
+
+#day-with-niyam .day-content p {
+  font-size: clamp(11px,1.1vw,13px);
+  line-height: 1.45;
+}
+
+#day-with-niyam .day-card:hover {
+  filter: drop-shadow(0 14px 13px rgba(25,40,65,.20));
+}
+
+@media (max-width: 850px) {
+
+  #day-with-niyam .day-timeline {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    max-width: 580px;
+    gap: 12px;
+  }
+
+  #day-with-niyam .day-card:nth-child(n) {
+    grid-column: span 2;
+  }
+
+  #day-with-niyam .day-card:last-child {
+    grid-column: 2 / 4;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  #day-with-niyam .day-timeline {
+    grid-template-columns: 1fr;
+    max-width: 280px;
+    gap: 14px;
+  }
+
+  #day-with-niyam .day-card:nth-child(n) {
+    grid-column: 1;
+  }
+
+  #day-with-niyam .day-content h3 {
+    font-size: 21px;
+  }
+
+  #day-with-niyam .day-content p {
+    font-size: 13px;
+  }
+
+}
+
+
+/* NIYAM V17.2 SVG ANIMATIONS */
+
+#day-with-niyam .day-svg {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  z-index: 2;
+  overflow: visible;
+  filter: drop-shadow(0 5px 5px rgba(20,40,80,.12));
+}
+
+#day-with-niyam .sun-rays {
+  transform-origin: 60px 60px;
+  animation: daySunRotate 24s linear infinite;
+}
+
+#day-with-niyam .fruit-svg {
+  animation: dayFloat 4s ease-in-out infinite;
+}
+
+#day-with-niyam .water-svg {
+  animation: dayFloat 4.5s ease-in-out infinite;
+}
+
+#day-with-niyam .fitness-pulse {
+  stroke-dasharray: 230;
+  animation: dayPulse 3s ease-in-out infinite;
+}
+
+#day-with-niyam .moon-stars {
+  animation: dayTwinkle 3s ease-in-out infinite;
+}
+
+#day-with-niyam .moon-svg {
+  animation: dayFloat 5s ease-in-out infinite;
+}
+
+@keyframes daySunRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dayFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes dayPulse {
+  0%,100% { stroke-dashoffset: 0; }
+  50% { stroke-dashoffset: 35; }
+}
+
+@keyframes dayTwinkle {
+  0%,100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+@media (max-width: 600px) {
+  #day-with-niyam .day-svg {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #day-with-niyam * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

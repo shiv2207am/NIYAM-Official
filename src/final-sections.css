@@ -1,0 +1,636 @@
+﻿/* NIYAM V18 FINAL SECTIONS */
+
+#niyam-final {
+  width: min(1240px,94%);
+  margin: 24px auto 0;
+  color: #101C34;
+}
+
+#niyam-final section {
+  box-sizing: border-box;
+  padding: clamp(26px,5vw,64px);
+  margin: 24px 0;
+  border-radius: 32px;
+  text-align: center;
+  scroll-margin-top: 20px;
+}
+
+#niyam-final .final-eyebrow {
+  font-size: 11px;
+  letter-spacing: .2em;
+  font-weight: 700;
+  color: #4169E1;
+  margin: 18px 0;
+}
+
+#niyam-final h2 {
+  font-size: clamp(36px,5.5vw,72px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  color: #1428A0;
+  margin: 20px 0;
+}
+
+#niyam-final h2 em {
+  font-style: normal;
+  color: #FF7A00;
+}
+
+.final-about {
+  background: #F8F7F2;
+}
+
+.final-about-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.final-brand {
+  font-family: Constantia,Georgia,serif;
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 1.1;
+  color: #FF8C32;
+}
+
+.final-brand-divider {
+  height: 38px;
+  width: 1px;
+  background: currentColor;
+  opacity: .25;
+}
+
+.final-hindi {
+  font-size: 32px;
+  color: #4169E1;
+}
+
+.final-description {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #536078;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.final-pillars {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.final-pillars article {
+  padding: 26px 18px;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#FFFFFF,#DFE9FF);
+  border: 1px solid white;
+}
+
+.final-pillars article:nth-child(2) {
+  background: linear-gradient(145deg,#FFF8ED,#FFDDBB);
+}
+
+.final-pillars article:nth-child(3) {
+  background: linear-gradient(145deg,#F1FCFF,#C8EAF6);
+}
+
+.final-pillars span {
+  color: #4169E1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.final-pillars h3 {
+  font-size: 25px;
+  margin: 14px 0 8px;
+  letter-spacing: -.03em;
+}
+
+.final-pillars p {
+  color: #536078;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.final-faq {
+  background: #F8F7F2;
+}
+
+.final-faq-list {
+  max-width: 850px;
+  margin: 30px auto 0;
+  text-align: left;
+}
+
+.final-faq-item {
+  background: #FFFFFF;
+  border: 1px solid #DDE5F5;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.final-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  list-style: none;
+}
+
+.final-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  position: relative;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #E6EDFF;
+}
+
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  background: #4169E1;
+  top: 13px;
+  left: 8px;
+}
+
+.faq-plus::after {
+  transform: rotate(90deg);
+  transition: transform .2s ease;
+}
+
+.final-faq-item[open] .faq-plus::after {
+  transform: rotate(0);
+}
+
+.final-faq-item[open] {
+  border-color: #A9BFFF;
+}
+
+.final-faq-item p {
+  margin: 0;
+  padding: 0 20px 20px;
+  color: #536078;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.final-download {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,#F8F7F2,#DCE7FF 55%,#FFD7B5
+  );
+}
+
+.final-download p {
+  color: #536078;
+  line-height: 1.7;
+}
+
+.download-decoration {
+  position: absolute;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  border: 2px solid rgba(65,105,225,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  top: -120px;
+  left: -80px;
+}
+
+.decoration-two {
+  bottom: -120px;
+  right: -80px;
+  border-color: rgba(255,122,0,.2);
+}
+
+.final-download-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-radius: 40px;
+  margin-top: 24px;
+  background: #1428A0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.download-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #FFB875;
+  border-radius: 50%;
+}
+
+.final-footer {
+  color: #B9C7DF;
+  padding: 36px 12px 20px;
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.final-footer .final-about-brand {
+  justify-content: flex-start;
+}
+
+.final-footer .final-brand {
+  font-size: 42px;
+}
+
+.final-footer .final-hindi {
+  color: #B9E8FF;
+  font-size: 24px;
+}
+
+.final-footer p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: #DCE5F4;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #FF8C32;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(185,232,255,.15);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+
+  #niyam-final section {
+    padding: 28px 16px;
+    border-radius: 24px;
+    margin: 16px 0;
+  }
+
+  .final-pillars {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .final-brand {
+    font-size: 46px;
+  }
+
+  .final-hindi {
+    font-size: 25px;
+  }
+
+  .final-faq-item summary {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .final-download-status {
+    font-size: 12px;
+    padding: 14px 18px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    gap: 14px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #niyam-final * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* NIYAM V20.1 FINAL FOOTER FIX */
+
+#niyam-final {
+  margin-bottom: 0;
+}
+
+#niyam-final .final-download {
+  margin-bottom: 16px;
+}
+
+#niyam-final .final-footer {
+  background: #101C34;
+  border: 1px solid #263752;
+  border-radius: 24px 24px 0 0;
+  padding: 28px 30px 16px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+#niyam-final .footer-main {
+  gap: 20px;
+  align-items: center;
+}
+
+#niyam-final .footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#niyam-final .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #243653;
+  color: #F8F7F2;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  opacity: 1;
+  transition: background .2s ease;
+}
+
+#niyam-final .footer-links a:hover {
+  background: #4169E1;
+  color: #FFFFFF;
+}
+
+#niyam-final .footer-links a[href="#download"] {
+  background: #FF7A00;
+  color: #101C34;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 12px 20px;
+}
+
+#niyam-final .footer-bottom {
+  margin-top: 20px;
+  padding-top: 14px;
+  padding-bottom: 0;
+  color: #DCE5F4;
+}
+
+@media(max-width:600px) {
+
+  #niyam-final .final-footer {
+    padding: 22px 16px 14px;
+  }
+
+  #niyam-final .footer-main {
+    gap: 16px;
+  }
+
+  #niyam-final .footer-links {
+    gap: 7px;
+  }
+
+  #niyam-final .footer-links a {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  #niyam-final .footer-bottom {
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 11px;
+  }
+
+}
+
+
+#niyam-final .final-app-btn {
+  background: #FF7A00;
+  color: #101C34;
+  border: none;
+  border-radius: 40px;
+  padding: 16px 36px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255,122,0,.22);
+  opacity: 1;
+}
+
+
+/* NIYAM V20.3 PREMIUM FOOTER */
+
+#niyam-final .final-footer {
+  background: #101C34;
+  border: 1px solid #35445D;
+  border-radius: 28px;
+  padding: clamp(24px,4vw,48px);
+  margin: 0 0 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.12);
+}
+
+#niyam-final .footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr .8fr;
+  align-items: start;
+  gap: clamp(20px,3vw,42px);
+}
+
+#niyam-final .footer-brand-column h3 {
+  color: #F8F7F2;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+  margin: 22px 0 12px;
+}
+
+#niyam-final .footer-brand-column p {
+  color: #A7B8D0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+#niyam-final .final-footer .final-brand {
+  font-family: Constantia,Georgia,serif;
+  font-weight: 400;
+  font-size: 48px;
+  color: #FF8C32;
+}
+
+#niyam-final .final-footer .final-hindi {
+  color: #B9E8FF;
+  font-size: 25px;
+}
+
+#niyam-final .footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+#niyam-final .footer-column h4 {
+  color: #FFB875;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  margin: 10px 0 12px;
+}
+
+#niyam-final .footer-column a {
+  position: relative;
+  display: inline-block;
+  background: none;
+  color: #DCE5F4;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  padding: 0;
+  transition: color .25s ease;
+}
+
+#niyam-final .footer-column a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #FFB875;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+
+#niyam-final .footer-column a:hover {
+  color: #FFB875;
+}
+
+#niyam-final .footer-column a:hover::after {
+  transform: scaleX(1);
+}
+
+#niyam-final .footer-bottom {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,#FFE9D5,#FFD7B5,#FFE1C7
+  );
+  border: 1px solid #FFE9D5;
+  border-radius: 16px;
+  color: #101C34;
+  padding: 20px 24px;
+  margin-top: 36px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+
+#niyam-final .footer-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,#FFE9D2,#FF9C52,#FFD7B5
+  );
+}
+
+#niyam-final .footer-bottom span:last-child {
+  color: #795033;
+}
+
+#features .feature-card[id] {
+  scroll-margin-top: 24px;
+}
+
+@media(max-width:900px) {
+
+  #niyam-final .footer-main {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 30px;
+  }
+
+}
+
+@media(max-width:600px) {
+
+  #niyam-final .final-footer {
+    padding: 24px 20px 20px;
+    border-radius: 24px;
+  }
+
+  #niyam-final .footer-main {
+    gap: 24px 16px;
+  }
+
+  #niyam-final .footer-brand-column {
+    grid-column: 1 / -1;
+  }
+
+  #niyam-final .footer-column {
+    gap: 12px;
+  }
+
+  #niyam-final .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 12px;
+    margin-top: 26px;
+    font-size: 11px;
+    gap: 8px;
+  }
+
+}
+
