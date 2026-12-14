@@ -95,7 +95,15 @@ document.querySelectorAll('.glass-nav a').forEach(link => {
 });
 
 try {
-  initWaves();
+try {
+try {
+    initWaves();
+} catch (error) {
+    console.warn('NIYAM: 3D rendering unavailable', error);
+}
+} catch (error) {
+    console.warn('NIYAM: 3D rendering unavailable', error);
+}
 } catch (error) {
   console.error('NIYAM waves:', error);
 }
@@ -103,7 +111,15 @@ try {
 import { initScene } from './scene.js';
 
 try {
-  initScene();
+try {
+try {
+    initScene();
+} catch (error) {
+    console.warn('NIYAM: 3D rendering unavailable', error);
+}
+} catch (error) {
+    console.warn('NIYAM: 3D rendering unavailable', error);
+}
 } catch (error) {
   console.error('NIYAM 3D scene:', error);
 }
@@ -126,4 +142,42 @@ initDayWithNiyam();
 
 import { initFinalSections } from './final-sections.js';
 initFinalSections();
+
+
+
+/* NIYAM V23 WEBGL CONTEXT PROTECTION */
+
+document.querySelectorAll('canvas').forEach(canvas => {
+
+    canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault();
+        canvas.style.visibility = 'hidden';
+        console.warn('NIYAM: GPU context temporarily lost');
+    });
+
+    canvas.addEventListener('webglcontextrestored', () => {
+        canvas.style.visibility = 'visible';
+        console.info('NIYAM: GPU context restored');
+    });
+
+});
+
+
+
+/* NIYAM V23 WEBGL CONTEXT PROTECTION */
+
+document.querySelectorAll('canvas').forEach(canvas => {
+
+    canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault();
+        canvas.style.visibility = 'hidden';
+        console.warn('NIYAM: GPU context temporarily lost');
+    });
+
+    canvas.addEventListener('webglcontextrestored', () => {
+        canvas.style.visibility = 'visible';
+        console.info('NIYAM: GPU context restored');
+    });
+
+});
 
